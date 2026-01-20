@@ -1,0 +1,421 @@
+:root {
+  --bg-color: #0f172a;
+  --bg-gradient: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+  --accent-primary: #38bdf8;
+  /* Sky Blue for O */
+  --accent-secondary: #f472b6;
+  /* Pink for X */
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --cell-bg: rgba(30, 41, 59, 0.5);
+  --cell-hover: rgba(51, 65, 85, 0.8);
+  --modal-overlay: rgba(0, 0, 0, 0.3);
+  --font-family: 'Outfit', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  /* Increased gap for better spacing */
+  z-index: 10;
+  padding: 3rem 1rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.highlight {
+  color: var(--accent-primary);
+}
+
+/* Glass Panel (Shared) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.setting-group label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-left: 0.5rem;
+}
+
+.input-field {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--glass-border);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+.toggle-container {
+  display: flex;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--glass-border);
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.toggle-btn.active {
+  background: var(--glass-border);
+  color: var(--text-main);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+#game-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  /* The proper small gap */
+  width: 100%;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Center content */
+  position: relative;
+  /* For absolute button */
+  width: 100%;
+  max-width: 350px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  border: 1px solid var(--glass-border);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.turn-indicator {
+  text-align: center;
+}
+
+.game-container {
+  position: relative;
+  background: var(--glass-bg);
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background: var(--cell-bg);
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  font-weight: 700;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-main);
+  box-shadow: inset 0 2px 4px 0 rgba(255, 255, 255, 0.05);
+}
+
+.cell:hover:not(:disabled) {
+  background: var(--cell-hover);
+  transform: translateY(-2px);
+}
+
+.cell.x {
+  color: var(--accent-secondary);
+  text-shadow: 0 0 15px rgba(244, 114, 182, 0.5);
+}
+
+.cell.o {
+  color: var(--accent-primary);
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+
+/* Winning Line Highlight */
+.cell.win {
+  z-index: 10;
+  transform: scale(1.05);
+}
+
+.cell.win.x {
+  background: rgba(244, 114, 182, 0.2);
+  border: 1px solid var(--accent-secondary);
+  box-shadow: 0 0 20px rgba(244, 114, 182, 0.6);
+}
+
+.cell.win.o {
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+.cell:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.btn {
+  padding: 0.75rem 2rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn.primary {
+  background: var(--accent-primary);
+  color: #0f172a;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.btn.primary:hover {
+  background: #7dd3fc;
+  transform: scale(1.05);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--glass-border);
+}
+
+.btn.secondary:hover {
+  background: var(--glass-bg);
+  color: var(--text-main);
+  border-color: var(--text-muted);
+}
+
+.btn-small {
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-left: 1rem;
+}
+
+.btn-small:hover {
+  background: var(--glass-bg);
+  color: var(--text-main);
+}
+
+.controls {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 1.5rem;
+  /* Increased gap between buttons */
+  justify-content: center;
+}
+
+/* Modal for winner */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(2px);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.modal.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hide {
+  display: none !important;
+}
+
+.modal-content {
+  background: #1e293b;
+  padding: 3rem;
+  border-radius: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--glass-border);
+  transform: scale(1);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal.hide .modal-content {
+  transform: scale(0.9);
+}
+
+.modal h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-main);
+}
+
+/* Animations */
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cell span {
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .board {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .cell {
+    width: 22vw;
+    height: 22vw;
+    font-size: 10vw;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .glass-panel {
+    padding: 1.5rem;
+  }
+}
+
+/* Background floating animation */
+.background-animation::before,
+.background-animation::after {
+  content: '';
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.background-animation::before {
+  background: var(--accent-primary);
+  top: -100px;
+  left: -100px;
+  animation: float 20s infinite alternate;
+}
+
+.background-animation::after {
+  background: var(--accent-secondary);
+  bottom: -100px;
+  right: -100px;
+  animation: float 25s infinite alternate-reverse;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
